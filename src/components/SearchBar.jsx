@@ -1,36 +1,27 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef } from 'react'
 
-export default function SearchBar (props) {
-    const [term, setTerm] = useState('')
-    const [debouncedTerm, setDebouncedTerm] = useState(term)
+export default function SearchBar({ onFormSubmit }) {
+    const timer = useRef(null)
+    useEffect(() => () => clearTimeout(timer.current), [])
 
-    useEffect(() => {
-        const timerId = setTimeout(() => {
-            setDebouncedTerm(term)
-        }, 1000)
+    function handleChange(event) {
+        clearTimeout(timer.current)
+        const term = event.target.value.trim()
+        if (term) timer.current = setTimeout(() => onFormSubmit(term), 1000)
+    }
 
-        return () => {
-            clearTimeout(timerId)
-        }
-    }, [term])
-
-    useEffect(() => {
-        if (debouncedTerm) {
-            props.onFormSubmit(debouncedTerm)
-        }
-    }, [debouncedTerm])
-
-    function onFormSubmit (e){
-        e.preventDefault()
-        props.onFormSubmit(term)
+    function handleSubmit(event) {
+        event.preventDefault()
+        clearTimeout(timer.current)
+        onFormSubmit(event.currentTarget.elements.query.value)
     }
 
     return (
         <div className="search-bar ui segment">
-            <form onSubmit={onFormSubmit} className="ui form">
+            <form onSubmit={handleSubmit} className="ui form">
                 <div className="field">
-                    <label>Video Search</label>
-                    <input type="text" onChange={(e) => setTerm(e.target.value)} value={term} />
+                    <label htmlFor="video-search">Video Search</label>
+                    <input id="video-search" name="query" type="text" onChange={handleChange} />
                 </div>
             </form>
         </div>

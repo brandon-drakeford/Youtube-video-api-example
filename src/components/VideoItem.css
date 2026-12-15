@@ -1,9 +1,18 @@
 .video-item {
     display: flex !important;
-    align-items: center !important;
+    align-items: center;
+    width: 100%;
+    background: transparent;
+    border: 0;
+    text-align: left;
     cursor: pointer;
 }
 
-.video-item.video-item img{
-    max-width: 180px;
+.video-item:focus-visible {
+    outline: 3px solid #145ea8;
+    outline-offset: 2px;
+}
+
+.video-item.item img {
+    max-width: min(45%, 180px);
 }

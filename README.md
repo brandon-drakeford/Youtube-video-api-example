@@ -14,12 +14,17 @@ Built with React 19, Vite and pnpm.
 
 Vite includes client environment variables in the browser bundle. Restrict the
 key to the YouTube Data API and the website origins where you run the app.
-Use separate development and production keys.
+Use separate development and production keys. When rotating a key, update
+`.env.local` and the Netlify build environment with their respective replacements.
+Verify search and playback on each origin before disabling the old key.
 
 ## Test and deploy
 
+- `pnpm lint` checks JavaScript, React Hooks and JSX accessibility with ESLint.
 - `pnpm test` runs the Vitest component tests with mocked YouTube results.
-- `pnpm build` creates the production site in `dist/`.
+  Neither tests nor lint require an API key.
+- `pnpm build` requires a nonblank `VITE_YOUTUBE_API` and creates the production
+  site in `dist/`. The build does not check credentials against YouTube.
 - `pnpm preview` serves that build locally.
 
 For Netlify, set `VITE_YOUTUBE_API` in the build environment, use
