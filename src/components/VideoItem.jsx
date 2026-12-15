@@ -1,4 +1,3 @@
-import React from 'react'
 import './VideoItem.css'
 
 export default function VideoItem ({ onVideoSelect, video }) {
